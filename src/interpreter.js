@@ -1601,6 +1601,57 @@ JXG.extend(JXG.JessieCode.prototype, /** @lends JXG.JessieCode.prototype */ {
                         this.dpstack.pop();
                         this.pscope--;
                         break;
+                    case 'op_plot':
+
+                        console.log(node)
+
+                        // Handle parameters
+                        list = [];
+                        if (node.children[1]) {
+                            list.push(node.children[1].children[0].value);
+                        }
+                        if (node.children[2]) {
+                            list.push(node.children[2].children[0].value);
+                        }
+                        v = list.join(',');
+
+                        // Handle plot function(s)
+                        if (node.children[0].value === 'op_array') {
+                            list = [];
+                            for (i = 0; i < node.children[0].children[0].length; i++) {
+                                list.push((this.compile(node.children[0].children[0][i])));
+                            }
+                            fun = list;
+                        } else {
+                            fun = this.compile(node.children[0]);
+                        }
+
+                        attr = undefined;
+                        l = node.children.length - 1;
+                        v = node.children[l];
+                        if (Array.isArray(v)) {
+                            console.log('array', v)
+                            if (Type.exists(v[0].children)) {
+                                ilist = v[0].children;
+                                attr = {};
+                                for (i = 0; i < ilist.length; i++) {
+                                    attr = Type.deepCopy(attr, this.execute(ilist[i]), true);
+                                }
+                            } else {
+                                console.log('single', this.execute(v[0]))
+                                attr = this.execute(v[0]);
+                            }
+                        }
+                        console.log(attr)
+
+                        // Do plotting
+                        ret = this.board.plot(fun, v,
+                                this.execute(node.children[1].children[1]),
+                                (node.children[2]) ? this.execute(node.children[2].children[1]) : undefined,
+                                attr
+                            );
+
+                        break;
                     case 'op_property':
                         e = this.execute(node.children[0]);
                         v = node.children[1];
@@ -1935,6 +1986,16 @@ JXG.extend(JXG.JessieCode.prototype, /** @lends JXG.JessieCode.prototype */ {
                             if (js && node.children[0].value === '$') {
                                 ret = '$jc$.board.objects[' + compile(node.children[1][0], "op_execfun") + ']';
                             }
+                            break;
+                        case 'op_plot':
+                            ret = 'plot(' + compile(node.children[0], "op_plot");
+                            if (node.children[1]) {
+                                ret += ', ' + compile(node.children[1].children[0], 'op_none') + '=' + compile(node.children[1].children[1], "op_none");
+                            }
+                            if (node.children[2]) {
+                                ret += ', ' + compile(node.children[2].children[0], 'op_none') + '=' + compile(node.children[2].children[1], "op_none");
+                            }
+                            ret += ')\n';
                             break;
                         case 'op_property':
                             if (js && node.children[1] !== 'X' && node.children[1] !== 'Y') {

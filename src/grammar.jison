@@ -97,6 +97,7 @@
 "null"                              return 'NULL'
 "Infinity"                          return 'INFINITY'
 /*"\u221E"                            return 'INFINITY'*/
+"plot"                              return 'PLOT'
 "->"                                return '->'
 "=>"                                return '->'
 "<<"                                return '<<'
@@ -226,6 +227,13 @@ EmptyStatement
     : ";"                                                                   { $$ = AST.createNode(lc(@1), 'node_op', 'op_none'); }
     ;
 
+PlotStatement
+    : "PLOT" "(" Expression "," AssignmentExpression ")"                    { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5); }
+    | "PLOT" "(" Expression "," AssignmentExpression ")" AttributeList      { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5, $7); }
+    | "PLOT" "(" Expression "," AssignmentExpression "," AssignmentExpression ")"  { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5, $7); }
+    | "PLOT" "(" Expression "," AssignmentExpression "," AssignmentExpression ")" AttributeList { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5, $7, $9); }
+    ;
+
 StatementBlock
     : "{" StatementList "}"                                                 { $$ = AST.createNode(lc(@1), 'node_op', 'op_block', $2); }
     ;
@@ -241,6 +249,7 @@ Statement
     | LoopStatement                                                         { $$ = $1; }
     | UnaryStatement                                                        { $$ = $1; }
     | ReturnStatement                                                       { $$ = $1; }
+    | PlotStatement                                                         { $$ = $1; }
     | ExpressionStatement                                                   { $$ = $1; }
     | EmptyStatement                                                        { $$ = $1; }
     ;
