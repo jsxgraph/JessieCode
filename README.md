@@ -85,7 +85,7 @@ f = function (a, b, c) {
 };
 ```
 
-A __map__ is defined with `->` or `=>`.
+- A __map__ is defined with `->` or `=>`.
 
 ```js
 f = map (a, b, c) -> a+b+c; 
