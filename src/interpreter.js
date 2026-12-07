@@ -1611,7 +1611,7 @@ JXG.extend(JXG.JessieCode.prototype, /** @lends JXG.JessieCode.prototype */ {
                         if (node.children[1]) {
                             list.push(node.children[1].children[0].value);
                         }
-                        
+
                         domain2 = false;
                         if (node.children[2] && node.children[2].value && node.children[2].value === 'op_assign') {
                             domain2 = true;
