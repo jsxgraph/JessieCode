@@ -85,6 +85,13 @@ f = function (a, b, c) {
 };
 ```
 
+A __map__ is defined with `->` or `=>`.
+
+```js
+f = map (a, b, c) -> a+b+c; 
+f = map (a, b, c) => a+b+c; // equivalent
+```
+
 ## Comments
 
 Only one line comments with // being the first non-whitespace characters are
