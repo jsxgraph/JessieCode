@@ -47,8 +47,8 @@ deploy: core
 core: parser.js $(INTERPRETER)
 	$(SED) -e '/#include "parser\.js"/{r '"$(OUTPUT)"'/parser.js' -e 'd}' $(INTERPRETER) > $(OUTPUT)/jessiecode.js
 	$(SED) -i -e 's/"use strict"//' $(OUTPUT)/jessiecode.js
-	# $(SED) -i -e 's/return pre + this.upcomingInput() + "\n" + c + "^";/return escapeHTML(pre + this.upcomingInput() + "\n" + c + "^");/g'  $(OUTPUT)/jessiecode.js
-	$(SED) -i -E 's/pre \+ this\.upcomingInput\(\) \+ "\\n" \+ c\+"\^"/escapeHTML(pre \+ this\.upcomingInput\(\) \+ "\\n" \+ c\+"\^")/g'  $(OUTPUT)/jessiecode.js
+	# $(SED) -i -e 's/return pre + this.upcomingInput() + "\n" + c + "^";/return JXG.escapeHTML(pre + this.upcomingInput() + "\n" + c + "^");/g'  $(OUTPUT)/jessiecode.js
+	$(SED) -i -E 's/pre \+ this\.upcomingInput\(\) \+ "\\n" \+ c\+"\^"/JXG.escapeHTML(pre \+ this\.upcomingInput\(\) \+ "\\n" \+ c\+"\^")/g'  $(OUTPUT)/jessiecode.js
 
 	# Remove trailing whitespace:
 	$(SED) -i -e 's/[[:space:]]$$//' $(OUTPUT)/jessiecode.js
