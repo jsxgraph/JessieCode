@@ -228,10 +228,10 @@ EmptyStatement
     ;
 
 PlotStatement
-    : "PLOT" "(" Expression "," AssignmentExpression ")"                    { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5); }
-    | "PLOT" "(" Expression "," AssignmentExpression ")" AttributeList      { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5, $7); }
-    | "PLOT" "(" Expression "," AssignmentExpression "," AssignmentExpression ")"  { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5, $7); }
-    | "PLOT" "(" Expression "," AssignmentExpression "," AssignmentExpression ")" AttributeList { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5, $7, $9); }
+    : "PLOT" "(" Expression "," AssignmentExpression ")" ";"                   { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5); }
+    | "PLOT" "(" Expression "," AssignmentExpression ")" AttributeList ";"     { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5, $7); }
+    | "PLOT" "(" Expression "," AssignmentExpression "," AssignmentExpression ")" ";"  { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5, $7); }
+    | "PLOT" "(" Expression "," AssignmentExpression "," AssignmentExpression ")" AttributeList  ";" { $$ = AST.createNode(lc(@1), 'node_op', 'op_plot', $3, $5, $7, $9); }
     ;
 
 StatementBlock

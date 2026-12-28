@@ -240,6 +240,10 @@ JXG.extend(JXG.JessieCode.prototype, /** @lends JXG.JessieCode.prototype */ {
         var n = this.node(type, value, []),
             i;
 
+        // Security
+        if (type === 'node_str') {
+            n = this.node(type, JSON.parse(JSON.stringify(value)), [])
+        }
         for (i = 2; i < arguments.length; i++) {
             n.children.push(arguments[i]);
         }
@@ -2025,13 +2029,20 @@ JXG.extend(JXG.JessieCode.prototype, /** @lends JXG.JessieCode.prototype */ {
                             break;
                         case 'op_use':
                             that._warn('Use of the \'use\' operator is deprecated.');
-                            if (js) {
-                                ret = '$jc$.use(\'';
-                            } else {
-                                ret = 'use(\'';
-                            }
+                            // if (js) {
+                            //     ret = '$jc$.use(\'';
+                            // } else {
+                            //     ret = 'use(\'';
+                            // }
+                            // ret += node.children[0].toString() + '\');';
 
-                            ret += node.children[0].toString() + '\');';
+                            // Security patch
+                            if (js) {
+                                ret = '$jc$.use(';
+                            } else {
+                                ret = 'use(';
+                            }
+                            ret += JSON.stringify(node.children[0].toString()) + ');';
                             break;
                         case 'op_delete':
                             that._warn('Use of the \'delete\' operator is deprecated. Please use the remove() function.');
@@ -2270,7 +2281,8 @@ JXG.extend(JXG.JessieCode.prototype, /** @lends JXG.JessieCode.prototype */ {
                     break;
 
                 case 'node_str':
-                    ret = '\'' + node.value + '\'';
+                    // ret = '\'' + node.value + '\'';
+                    ret = JSON.stringify(node.value); // Security patch
                     break;
             }
 
