@@ -414,7 +414,16 @@ JXG.extend(JXG.JessieCode.prototype, /** @lends JXG.JessieCode.prototype */ {
      * @returns {Boolean}
      */
     isCreator: function (vname) {
-        // check for an element with this name
+        // Check for a JSXGraph element with this name
+
+        // Forbidden elements
+        // - foreignobject is forbidden at the time being because of security
+        if (vname === 'foreignobject' ||
+            vname === 'fo'
+        ) {
+            this._error('For security reasons, "foreignobject" is forbidden in JessieCode');
+            return false;
+        }
         return !!JXG.elements[vname];
     },
 
